@@ -24,6 +24,8 @@ function App() {
   const [saved,V] = useState([1,3]);
   const [tab,B] = useState('discover');
   const [detail,D] = useState(null);
+  const [house,H] = useState('');
+  const [dobbyOpen,DO] = useState(false);
   const subjects = ['All subjects', ...new Set(books.map(b=>b.subject))];
   const list = useMemo(() => books.filter(b =>
     (tab !== 'saved' || saved.includes(b.id)) &&
@@ -82,6 +84,43 @@ function App() {
         <div><WandSparkles/><span><b>CHARMS & SPELLS</b><small>Discover the extraordinary</small></span></div>
         <div><MoonStar/><span><b>AFTER-HOURS STUDY</b><small>Knowledge never sleeps</small></span></div>
         <div><Feather/><span><b>ANCIENT WISDOM</b><small>Stories in every spine</small></span></div>
+      </section>
+
+      <section className="house-hall" aria-labelledby="house-title">
+        <div className="house-heading">
+          <label>THE SORTING HALL</label>
+          <h2 id="house-title">Where do you belong?</h2>
+          <p>Every curious mind has a place at Hogwarts. Choose a house to leave your mark on the library.</p>
+        </div>
+        <div className="house-grid">
+          <button className={`house-card gryffindor ${house==='Gryffindor'?'chosen':''}`} onClick={()=>H('Gryffindor')}>
+            <span className="house-animal">♌</span><b>GRYFFINDOR</b><small>Courage · Bravery · Determination</small><i>Scarlet & gold</i>
+          </button>
+          <button className={`house-card slytherin ${house==='Slytherin'?'chosen':''}`} onClick={()=>H('Slytherin')}>
+            <span className="house-animal">♜</span><b>SLYTHERIN</b><small>Ambition · Cunning · Resourcefulness</small><i>Emerald & silver</i>
+          </button>
+          <button className={`house-card ravenclaw ${house==='Ravenclaw'?'chosen':''}`} onClick={()=>H('Ravenclaw')}>
+            <span className="house-animal">✧</span><b>RAVENCLAW</b><small>Wisdom · Wit · Curiosity</small><i>Blue & bronze</i>
+          </button>
+          <button className={`house-card hufflepuff ${house==='Hufflepuff'?'chosen':''}`} onClick={()=>H('Hufflepuff')}>
+            <span className="house-animal">☼</span><b>HUFFLEPUFF</b><small>Patience · Loyalty · Fairness</small><i>Yellow & black</i>
+          </button>
+        </div>
+        <div className="house-result" aria-live="polite">
+          {house ? <><span>✦</span> The library welcomes a {house} student. Your place among the shelves is waiting.</> : <><span>✦</span> The Sorting Hat is waiting. Choose a house to reveal your welcome.</>}
+        </div>
+      </section>
+
+      <section className="dobby-corner">
+        <div className="sock-art" aria-hidden="true"><span>✧</span><i/></div>
+        <div className="dobby-copy">
+          <label>A SMALL SURPRISE FROM THE CASTLE</label>
+          <h3>A sock? For Dobby?</h3>
+          <p>Some of the smallest gifts carry the greatest magic.</p>
+          <button onClick={()=>DO(v=>!v)}>{dobbyOpen ? 'Hide Dobby’s message' : 'Leave a sock for Dobby'}</button>
+          {dobbyOpen && <div className="dobby-message" role="status">“Dobby is free!” <span>Thank you for your kindness, curious reader.</span></div>}
+        </div>
+        <span className="dobby-star">✦</span>
       </section>
 
       <section className="catalog" id="catalogue">

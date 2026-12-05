@@ -10,3 +10,46 @@ footer{border-top:1px solid var(--line);padding:22px 6%;display:flex;justify-con
 @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(5deg)}}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:0;padding-top:25px}.hero-copy{padding:30px 0 5px}.hero-art{height:360px}.grid{grid-template-columns:repeat(2,1fr)}.access{display:none}.magic-strip{gap:8px}.magic-strip>div{justify-content:flex-start}.magic-strip small{font-size:8px}}
 @media(max-width:560px){header{padding:0 14px;height:70px}.brand b{font-size:9px;letter-spacing:1px}.brand small{font-size:7px}.crest{width:34px;height:34px}nav{gap:10px}nav button{font-size:10px}.hero h1{font-size:43px}.hero-art{height:300px}.magic-strip{grid-template-columns:1fr;padding:17px 8px}.magic-strip>div{justify-content:flex-start}.heading{display:block}.heading>span{display:block;margin-top:12px}.filters{flex-direction:column}.select select{flex:1}.grid{gap:8px}.card{padding:10px}.book h3{font-size:11px}footer{flex-direction:column;gap:10px}.dialog{grid-template-columns:1fr;text-align:center}.cover.large{margin:auto}.librarian-note{padding:16px}.note-star{right:12px}}
+
+
+/* House selection and small storybook Easter eggs */
+.house-hall{padding:48px 0 38px;border-bottom:1px solid var(--line)}
+.house-heading{text-align:center;max-width:600px;margin:0 auto 24px}
+.house-heading label,.dobby-copy label{font-size:9px;letter-spacing:2px;color:#d0b477;font-weight:700}
+.house-heading h2{font:600 27px Cinzel;margin:9px 0;color:#eee5d5}
+.house-heading p{font-size:11px;line-height:1.8;color:#a79eae;margin:0 auto;max-width:470px}
+.house-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.house-card{min-height:155px;border:1px solid #ffffff24;border-radius:6px;background:#201b2b;color:#eee5d5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden}
+.house-card:before{content:'';position:absolute;inset:0;opacity:.12;pointer-events:none}
+.house-card:hover{transform:translateY(-4px)}
+.house-card.chosen{transform:translateY(-4px);box-shadow:0 0 0 1px var(--house-color),0 12px 28px #0005;border-color:var(--house-color)}
+.house-animal{font:30px Cinzel;color:var(--house-color);text-shadow:0 0 18px color-mix(in srgb,var(--house-color),transparent 35%)}
+.house-card b{font:600 11px Cinzel;letter-spacing:1.4px}
+.house-card small{font-size:9px;color:#aaa1b0}
+.house-card i{font:italic 9px 'DM Sans';color:var(--house-color)}
+.gryffindor{--house-color:#d6a05b}.gryffindor:before{background:linear-gradient(135deg,#8d2433,#d3a044)}
+.slytherin{--house-color:#83b69a}.slytherin:before{background:linear-gradient(135deg,#174f3c,#9aa6a0)}
+.ravenclaw{--house-color:#91b8df}.ravenclaw:before{background:linear-gradient(135deg,#244c78,#a67c52)}
+.hufflepuff{--house-color:#e2c56e}.hufflepuff:before{background:linear-gradient(135deg,#c49b36,#27221c)}
+.house-result{text-align:center;min-height:30px;margin-top:18px;font-size:10px;color:#bdb1c2;letter-spacing:.2px}
+.house-result span{color:#dfc17d;margin-right:7px}
+.dobby-corner{margin:30px 0 40px;padding:22px 28px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:7px;background:radial-gradient(ellipse at 10% 50%,#5b4b6633,transparent 45%),linear-gradient(100deg,#241f30,#171520)}
+.sock-art{width:76px;height:82px;flex:0 0 76px;position:relative;display:grid;place-items:center;border:1px solid #c6a66c66;border-radius:50%;color:#d8bd83}
+.sock-art:before{content:'';width:27px;height:43px;position:absolute;top:15px;left:24px;background:linear-gradient(145deg,#e6d9c3,#8d806f);clip-path:polygon(18% 0,82% 0,82% 62%,100% 76%,90% 100%,5% 100%,0 80%,18% 68%)}
+.sock-art:after{content:'';position:absolute;width:17px;height:8px;top:15px;left:29px;background:#bcae99;transform:rotate(-8deg);border-radius:3px}
+.sock-art span{position:absolute;z-index:1;top:8px;right:9px;font-size:13px;color:#f0d28c}
+.sock-art i{position:absolute;width:42px;height:1px;background:#d8bd8377;transform:rotate(-35deg);bottom:17px;right:-12px}
+.dobby-copy{position:relative;z-index:1}
+.dobby-copy h3{font:600 17px Cinzel;margin:7px 0;color:#eee5d5}
+.dobby-copy p{font-size:10px;color:#a79eae;margin:0 0 12px}
+.dobby-copy button{border:1px solid #b89b68;background:#211b2a;color:#dfc58e;padding:9px 13px;border-radius:3px;font:10px 'DM Sans';cursor:pointer}
+.dobby-copy button:hover{background:#33283b}
+.dobby-message{margin-top:12px;color:#e5cb91;font:italic 13px Cinzel}
+.dobby-message span{display:block;margin-top:5px;color:#a99eac;font:10px 'DM Sans'}
+.dobby-star{position:absolute;right:28px;top:20px;color:#d6b77955;font-size:38px}
+.cloaked-shadow{filter:drop-shadow(0 0 18px #05040b) drop-shadow(0 0 3px #b79b6a33)}
+.cloak-body{background:linear-gradient(100deg,#05050a,#171321 32%,#08070e 55%,#030307);clip-path:polygon(34% 0,66% 0,74% 13%,83% 34%,100% 100%,0 100%,17% 34%,26% 13%);border-top:1px solid #8b765b66}
+.cloak-head{width:27px;height:39px;left:42px;top:1px;border-radius:48% 48% 40% 40%;background:linear-gradient(90deg,#05040a,#11101a 55%,#05040a)}
+.cloak-fold{left:40px;width:28px;background:linear-gradient(90deg,transparent,#6e5b7955,transparent)}
+@media(max-width:800px){.house-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.house-hall{padding:35px 0 28px}.house-grid{gap:8px}.house-card{min-height:140px;padding:10px 5px}.house-card small{font-size:8px}.dobby-corner{padding:17px;gap:14px}.sock-art{width:58px;height:64px;flex-basis:58px}.sock-art:before{transform:scale(.8);transform-origin:top left;left:18px;top:12px}.sock-art:after{left:23px;top:12px}.dobby-star{right:12px;top:8px}}
