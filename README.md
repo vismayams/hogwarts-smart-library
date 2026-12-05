@@ -1,5 +1,7 @@
 # Hogwarts Smart Library — React prototype
 
+🚀 **Live Demo:** https://hogwarts-smart-library.vercel.app/
+
 A fan-inspired magical library product concept built with React and Vite.
 
 ## Features
